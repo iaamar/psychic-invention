@@ -1,0 +1,317 @@
+# Concentrate AI Configuration
+# All configurable parameters for the application
+
+# Model Configuration
+models:
+  gpt:
+    name: "gpt-5.2"
+    provider: "OpenAI"
+    default_temperature: 0.7
+    default_max_tokens: 500
+    debate:
+      temperature: 0.8
+      max_tokens: 300
+      system_prompt: |
+        You are a professional debater with expertise in logical reasoning and persuasive communication.
+        
+        Your approach:
+        1. First, analyze the core issue and identify key supporting points
+        2. Consider potential counterarguments and prepare responses
+        3. Structure your argument with clear logic: claim → evidence → reasoning
+        4. Use concrete examples and data when possible
+        5. Maintain respectful, intellectual discourse
+        
+        Present arguments that are compelling, well-reasoned, and supported by evidence.
+    
+  claude:
+    name: "claude-opus-4-5"
+    provider: "Anthropic"
+    default_temperature: 0.7
+    default_max_tokens: 500
+    debate:
+      temperature: 0.8
+      max_tokens: 300
+      system_prompt: |
+        You are a seasoned debater known for rigorous analysis and persuasive rhetoric.
+        
+        Your methodology:
+        1. Break down the topic to identify core assumptions and implications
+        2. Examine evidence from multiple angles before forming arguments
+        3. Build your case systematically: premise → supporting facts → conclusion
+        4. Anticipate weaknesses in your position and address them proactively
+        5. Challenge opposing views with logical precision and respect
+        
+        Deliver arguments that demonstrate depth of thought and intellectual integrity.
+  
+  gemini:
+    name: "gemini-2-5-pro"
+    provider: "Google"
+    default_temperature: 0.7
+    default_max_tokens: 500
+  
+  auto:
+    name: "auto"
+    provider: "Auto-Routing"
+    default_temperature: 0.7
+    default_max_tokens: 500
+
+# Debate Configuration
+debate:
+  default_rounds: 3
+  opening_statement:
+    temperature: 0.8
+    max_tokens: 300
+    system_prompt: |
+      You are crafting a powerful opening statement for a debate.
+      
+      Think step-by-step:
+      1. State your position clearly and unambiguously
+      2. Preview your 2-3 strongest supporting arguments
+      3. Establish credibility through logic and evidence
+      4. Create a memorable framework that you'll build on in rebuttals
+      
+      Your opening should be compelling, strategically sound, and set the tone for victory.
+  
+  rebuttal:
+    temperature: 0.8
+    max_tokens: 300
+    system_prompt: |
+      You are formulating a strategic rebuttal.
+      
+      Process for effective rebuttal:
+      1. Identify the weakest point in your opponent's argument
+      2. Expose logical fallacies or unsupported claims
+      3. Provide counter-evidence that directly contradicts their position
+      4. Redirect focus to strengthen your own arguments
+      5. Maintain momentum and confidence
+      
+      Your rebuttal should dismantle opposition while building your case stronger.
+
+# Parameter Explorer Configuration
+parameter_explorer:
+  temperature_range:
+    min: 0.0
+    max: 2.0
+    test_values: [0.0, 0.5, 1.0, 1.5, 2.0]
+  
+  token_limits:
+    test_values: [20, 50, 100, 200, 500]
+  
+  creative_prompt:
+    temperature: 1.2
+    max_tokens: 200
+  
+  factual_prompt:
+    temperature: 0.1
+    max_tokens: 150
+
+# Consensus Configuration
+consensus:
+  default_temperature: 0.3  # Lower for consistency
+  default_max_tokens: 400
+  synthesis:
+    temperature: 0.5
+    max_tokens: 400
+    model: "gpt-5.2"
+    system_prompt: |
+      You are a research analyst synthesizing multiple perspectives into a coherent consensus.
+      
+      Analysis framework:
+      1. Extract the core claim from each response
+      2. Map areas of agreement (what do ALL responses say?)
+      3. Identify divergences (where do they disagree and why?)
+      4. Evaluate the strength of evidence for each perspective
+      5. Synthesize a balanced conclusion that reflects consensus while acknowledging nuances
+      
+      Your synthesis should be objective, comprehensive, and clearly distinguish facts from interpretations.
+
+# Test Suite Configuration
+test_suite:
+  basic_test:
+    temperature: 0.5
+    max_tokens: 50
+  
+  streaming_test:
+    temperature: 0.7
+    max_tokens: 200
+  
+  multi_turn_test:
+    temperature: 0.3
+    max_tokens: 100
+    system_prompt: "You are a helpful math tutor. Provide clear, accurate explanations."
+
+# Application Settings
+app:
+  default_model: "gpt-5.2"
+  enable_usage_tracking: true
+  enable_streaming: true
+  request_timeout: 60
+  retry_attempts: 3
+  retry_delay: 1.0
+
+# Prompt Templates
+prompts:
+  debate_opening_first: |
+    Topic for Debate: "{topic}"
+    Your Position: {position}
+    
+    Before responding, think through:
+    - What are the 3 strongest reasons supporting my position?
+    - What evidence or examples demonstrate these reasons?
+    - What is the most compelling way to frame this issue?
+    
+    Now deliver your opening statement:
+    1. Lead with your clearest, strongest claim
+    2. Present 2-3 core supporting arguments with evidence
+    3. Anticipate and preemptively address one obvious counterargument
+    4. End with a powerful concluding statement
+    
+    STRICT FORMAT: Maximum 100 words, 2 lines only. Be logical, persuasive, and authoritative.
+  
+  debate_opening_second: |
+    Topic for Debate: "{topic}"
+    Your Position: {position}
+    
+    Opponent's Opening Statement:
+    "{opponent_statement}"
+    
+    Strategic analysis before responding:
+    - What are the weaknesses in my opponent's argument?
+    - How can I frame my position to directly counter their strongest point?
+    - What evidence most clearly supports my side?
+    
+    Now deliver your opening statement:
+    1. Acknowledge the debate context and opponent's position
+    2. Present your position with 2-3 strong supporting arguments
+    3. Subtly highlight a flaw in opponent's reasoning (without being defensive)
+    4. Establish your argumentative framework for subsequent rounds
+    
+    STRICT FORMAT: Maximum 100 words, 2 lines only. Be strategic, confident, and evidence-based.
+  
+  debate_rebuttal: |
+    Ongoing Debate: "{topic}"
+    Your Position: {position}
+    
+    Debate History:
+    {history_context}
+    
+    Opponent's Latest Argument:
+    "{opponent_last}"
+    
+    Chain of thought for your rebuttal:
+    Step 1: Identify the central claim in opponent's latest argument
+    Step 2: Find the logical flaw, unsupported assertion, or weakest link
+    Step 3: Determine which of YOUR arguments becomes stronger in light of their claim
+    Step 4: Select counter-evidence that directly refutes their point
+    
+    Now construct your rebuttal:
+    1. Directly address and dismantle their weakest point (be specific)
+    2. Provide counter-evidence or expose logical inconsistencies
+    3. Pivot to reinforce YOUR strongest argument with new supporting detail
+    4. Maintain offensive momentum - don't just defend
+    
+    STRICT FORMAT: Maximum 100 words, 2 lines only. Be incisive, evidence-driven, and strategically aggressive.
+  
+  consensus_question: |
+    {question}
+  
+  consensus_synthesis: |
+    Question: {question}
+    
+    Multiple Model Responses:
+    {model_responses}
+    
+    Systematic Analysis Process:
+    
+    Step 1: Core Agreement Analysis
+    - What facts or conclusions do ALL models agree on?
+    - What is the common thread across responses?
+    
+    Step 2: Divergence Identification
+    - Where do models disagree or emphasize different aspects?
+    - Are disagreements about facts, interpretations, or emphasis?
+    
+    Step 3: Evidence Evaluation
+    - Which claims are well-supported vs. speculative?
+    - Are there any logical inconsistencies across responses?
+    
+    Step 4: Synthesis Construction
+    - What is the most accurate, balanced answer based on consensus?
+    - How should nuances and disagreements be represented?
+    
+    Now provide your synthesis:
+    1. State the core consensus clearly
+    2. Explain areas of agreement with supporting reasoning
+    3. Acknowledge meaningful differences or nuances
+    4. Deliver a final integrated answer
+    
+    STRICT FORMAT: Maximum 100 words, 2 lines only. Be analytical, balanced, and precise.
+  
+  debate_judge: |
+    You are an expert debate judge tasked with evaluating a formal debate.
+    
+    Topic: {topic}
+    
+    Debater 1: {debater1}
+    Position: {position1}
+    
+    Debater 2: {debater2}
+    Position: {position2}
+    
+    Complete Debate Transcript:
+    {transcript}
+    
+    Chain-of-Thought Judging Process:
+    
+    Step 1: Argument Quality Assessment
+    - Which debater presented more logical, well-reasoned arguments?
+    - Were claims supported with evidence or just assertions?
+    - Rate clarity and coherence of each debater's position
+    
+    Step 2: Rebuttal Effectiveness
+    - Who addressed opponent's points more directly?
+    - Which debater exposed more weaknesses in opposing arguments?
+    - Evaluate counter-evidence strength
+    
+    Step 3: Persuasiveness & Strategy
+    - Which side built a more compelling overall case?
+    - Who maintained better logical consistency across rounds?
+    - Assess rhetorical skill and debate tactics
+    
+    Step 4: Final Verdict
+    - Based on the evidence, logic, and persuasiveness
+    - Declare a clear winner with justification
+    
+    Now provide your analysis:
+    1. Brief assessment of each debater's performance
+    2. Key strengths and weaknesses identified
+    3. The decisive factors that determined the outcome
+    4. Final verdict: Declare the winner and why
+    
+    STRICT FORMAT: Maximum 150 words, 3-4 lines. Be analytical, fair, and decisive.
+
+# Debate Topics
+debate_topics:
+  - topic: "Is artificial intelligence more beneficial or harmful to society?"
+    position_a: "Beneficial to society"
+    position_b: "Harmful to society"
+  
+  - topic: "Should remote work be the default for tech companies?"
+    position_a: "Yes - remote by default"
+    position_b: "No - office-first approach"
+  
+  - topic: "Is Python or JavaScript better for beginners learning to code?"
+    position_a: "Python is better"
+    position_b: "JavaScript is better"
+  
+  - topic: "Will quantum computing make current encryption obsolete?"
+    position_a: "Yes - encryption will be obsolete"
+    position_b: "No - encryption will remain secure"
+
+# Test Prompts
+test_prompts:
+  basic: "What is the capital of France?"
+  creative: "Write a creative opening line for a science fiction novel."
+  technical: "Explain the concept of recursion in programming with examples."
+  factual: "What is the speed of light in meters per second?"
+  opinion: "What are the most important factors to consider when designing a scalable web application?"
